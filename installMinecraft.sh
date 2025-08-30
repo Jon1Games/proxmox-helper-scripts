@@ -53,8 +53,12 @@ if [ -z "$minecraft_version" ]; then
 fi
 echo "Using Minecraft version: $minecraft_version"
 
-IFS='.' read -r major minor patch <<< "$minecraft_version"
+# Add amazon-corretto repo
+execlxc wget -O /etc/apk/keys/amazoncorretto.rsa.pub  https://apk.corretto.aws/amazoncorretto.rsa.pub
+execlxc echo "https://apk.corretto.aws/" >> /etc/apk/repositories
+execlxc apk update
 
+IFS='.' read -r major minor patch <<< "$minecraft_version"
 if [ "$major" -eq 1 ]; then
     if [ "$minor" -lt 10 ]; then
         execlxc apk add amazon-corretto-8
