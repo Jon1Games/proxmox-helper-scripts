@@ -55,7 +55,7 @@ fi
 
 minecraft_version="$3"
 if [ -z "$minecraft_version" ]; then
-    minecraft_type> <version>"
+    echo "Usage: $0 <container_id> <minecraft_type> <version>"
     exit 1
 fi
 echo "Using Minecraft version: $minecraft_version"
