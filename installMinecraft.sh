@@ -40,6 +40,12 @@ minecraft_types=(
     "paper"
 )
 
+# test if alpine
+if ! pct exec "$container_id" -- grep -q "ID=alpine" /etc/os-release; then
+    echo "This script is designed to run on Alpine Linux."
+    exit 1
+fi
+
 minecraft_type="$2"
 if [ -z "$minecraft_type" ]; then
     echo "Usage: $0 <container_id> <minecraft_type> <version>"
