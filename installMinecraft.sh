@@ -7,7 +7,7 @@ fi
 
 container_id="$1"
 if [ -z "$container_id" ]; then
-    echo "Usage: $0 <container_id> <minecraft_type>"
+    echo "Usage: $0 <container_id> <minecraft_type> <version>"
     exit 1
 fi
 
@@ -42,14 +42,15 @@ minecraft_types=(
 
 minecraft_type="$2"
 if [ -z "$minecraft_type" ]; then
-    echo "Usage: $0 <container_id> <minecraft_type>"
+    echo "Usage: $0 <container_id> <minecraft_type> <version>"
     echo "Available types: ${minecraft_types[*]}"
     exit 1
 fi
 
 minecraft_version="$3"
 if [ -z "$minecraft_version" ]; then
-    minecraft_version="latest"
+    minecraft_type> <version>"
+    exit 1
 fi
 echo "Using Minecraft version: $minecraft_version"
 
