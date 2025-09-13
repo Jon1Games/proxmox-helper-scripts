@@ -61,8 +61,13 @@ fi
 echo "Using Minecraft version: $minecraft_version"
 
 # Add amazon-corretto repo
-execlxc wget -O /etc/apk/keys/amazoncorretto.rsa.pub  https://apk.corretto.aws/amazoncorretto.rsa.pub
-execlxc echo "https://apk.corretto.aws/" >> /etc/apk/repositories
+if [ ! -f "/tmp/amazoncorretto.rsa.pub" ]; then
+    wget -O /tmp/amazoncorretto.rsa.pub https://apk.corretto.aws/amazoncorretto.rsa.pub
+else
+    echo "/tmp/amazoncorretto.rsa.pub already exists, skipping download."
+fi
+pushlxc /tmp/amazoncorretto.rsa.pub /etc/apk/keys/amazoncorretto.rsa.pub
+execlxc sh -c "echo "https://apk.corretto.aws/" >> /etc/apk/repositories"
 execlxc apk update
 
 IFS='.' read -r major minor patch <<< "$minecraft_version"
